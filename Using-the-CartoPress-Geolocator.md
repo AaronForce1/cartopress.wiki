@@ -1,1 +1,20 @@
-ds
+### Using the CartoPress Geolocator
+
+The CartoPress Geolocator will appear on the Post Edit screens for each post type checked in the CartoPress settings. The geolocator allows you to input and save location data for each post. The geolocator contains the omnibar for searching, a preview map, a settings panel, and the geo fields. See the screenshot below.
+
+[[images/geolocator.png|alt=Geolocator]]
+
+#### Choosing a Location
+If you would like to sync a post to CartoDB, you must supply the location information. Only the latitude and longitude are required for syncing to CartoDB. As long as those fields are inputted in the geo fields, the rest can remain blank if you prefer.
+
+**Using the Omnibar:** The easiest way to get a location is to type an address into the omnibar and click **'Search'**. The top ten locations matching your search query will populate in the search results sidebar.
+
+[[images/search.png|alt=Search]]
+
+You can select one of the location results and the geodata will automatically populate itself in the geo fields. Clicking on the **'X'** to the left of the "Search Results" text will hide the search results sidebar. You can toggle the sidebar by additionally clicking on the **'+'** button that appears in the top right corner of the map when the sidebar is collapsed.
+
+The geo fields that are auto-populated by the search result will be highlighted with a blue outline to let you know which fields were populated.
+
+[[images/results-highlighted.png|alt=Auto-Populated Fields]]
+
+**Using your Current Location:** Alternatively, you use your current location by clicking on the current location button. Your browser will give a prompt asking if it is okay to share your location, and upon confirmation, the latitude and longitude will populate with your current location. The text "Current Location" will appear in the Display Name Field.
