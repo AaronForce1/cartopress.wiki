@@ -61,6 +61,9 @@ Yes, use the Summary Description textarea to write your own custom summary descr
 
 You must have at least one custom field in use. Any custom field meta keys that are currently set will appear in the select menu.
 
+--
+See Also: [Using Custom Fields](Using-Custom-Fields)
+
 ----
 #### <a name="faq10"><a/>Will CartoPress automatically geocode my existing Published posts?
 
