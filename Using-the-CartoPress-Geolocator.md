@@ -32,7 +32,7 @@ CartoPress comes with a built-in meta field for inputting a custom summary descr
 [[images/summary.png|alt=Summary Description]]
 
 ----
-#### <a name="manaual-edit"></a>Manually Inputting Geo Data
+#### <a name="manual_edit"></a>Manually Inputting Geo Data
 You can easily input or manually edit search result data by enabling geo data editing. To do this, simply toggle the **'Allow Geo Data Editing' button located underneath the preview map. The geo fields will unlock and the background will change to white.
 
 [[images/manual-edit.png|alt=Enable Geo Data Editing]]
@@ -52,7 +52,7 @@ The post will then appear as a row in your CartoDB table.
 [[images/cartodb_table.png|alt=CartoDB Table]]
 
 ----
-#### <a name="geolocator-settings"></a>Geolocator Settings Panel
+#### <a name="geolocator_settings"></a>Geolocator Settings Panel
 The settings panel provides some additional options for handling geo data. You can access the panel by clicking on the toggle to the bottom right of the preview map, next to the CartoDB ID. Use the panel to:
 * Optionally choose **'Do Not Sync'** on a single post basis
 * **'Delete Geo Data'** will remove all geo data from both the WordPress database and CartoDB.
