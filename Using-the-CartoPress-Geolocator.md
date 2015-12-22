@@ -44,3 +44,19 @@ In addition, an admin notice will appear at the bottom of the geolocator.
 The post will then appear as a row in your CartoDB table.
 
 [[images/cartodb_table.png|alt=CartoDB Table]]
+
+----
+#### Geolocator Settings Panel
+The settings panel provides some additional options for handling geo data. You can access the panel by clicking on the toggle to the bottom right of the preview map, next to the CartoDB ID. Use the panel to:
+* Optionally choose **'Do Not Sync'** on a single post basis
+* **'Delete Geo Data'** will remove all geo data from both the WordPress database and CartoDB.
+* **'Revert to Saved Data'** will reset to the geo fields to the data that is saved in the WordPress database.
+
+[[images/settingspanel.png|alt=Geolocator Settings Panel]] 
+
+Since CartoPress pulls the geo field data from CartoDB after it is synced to CartoDB, it is possible to edit the geo data in CartoDB and have it sync back into WordPress. The Revert button is useful for resetting the data back to the WordPress data in case you change your mind.
+
+_Note: Only the geo data can be edited in CartoDB and synced back with WordPress. Any changes made to WordPress core data such as Post Content, Title, etc. in CartoDB, directly, will be lost the next time the post is updated from WordPress (unless of course you also make the change in WordPress)._
+
+----
+Next Topic:
