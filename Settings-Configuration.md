@@ -35,4 +35,6 @@ The **Data Sync Options** sections contains additional attributes that are possi
 See the section ['Using Custom Fields'](Using-Custom-Fields) to learn how to add custom data to CartoDB.
 
 ---
+Next Topic:
+
 [Using the CartoPress Geolocator]()
