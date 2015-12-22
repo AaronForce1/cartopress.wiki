@@ -34,7 +34,7 @@ Checking the "Allow Geo Data Editing" box will unlock the geo fields for editing
 ----
 #### <a name="faq4"><a/>What is the mapping engine used by the Geocoder?
 
-The Geocoder search feature uses [Nominatim](http://wiki.openstreetmap.org/wiki/Nominatim), OpenStreetMap's open source georeferencer. Note that these results are not required to geocode your posts, but simply provides an easy way to obtain the required latitude and longitude information. You can also manually input this data.
+The Geocoder search feature uses [Nominatim](http://wiki.openstreetmap.org/wiki/Nominatim), OpenStreetMap's open source georeferencer. Please note that the results produced from the Nominatim query are not required to geocode your posts, but simply provides an easy way to obtain the required latitude and longitude information. You can also manually input this data.
 
 ----
 #### <a name="faq5"><a/>Do drafts and private posts sync to CartoDB?
