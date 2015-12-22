@@ -1,16 +1,23 @@
 #Settings Configuration
 
-###Basic Setup
+* [Basic Setup](#basic_setup)
+  * [CartoDB Authorization](#authorization)
+  * [CartoDB Dataset](#dataset)
+  * [Data Collection](#data_collection)
+
+* [Next Topic](#next)
+
+### <a name="basic_setup"></a>Basic Setup
 You will need to have a CartoDB account to use CartoPress. If you do not already have an account visit https://cartodb.com/signup to create an account for free.
 
 Once you have the plugin activated and have a CartoDB account, navigate to **Settings > CartoPress** to begin configuration.
 
-####CartoDB Authorization
+#### <a name="authorization"></a>CartoDB Authorization
 CartoPress authorizes changes to your CartoDB account using the API Key and your username (also known as your subdomain). You must input your **'Username'** and **'API Key'** into the required fields. Your API Key can be found by logging into your CartoDB account and visiting https://username.cartodb.com/your_apps where _'username'_ is your CartoDB username.
 
 [[images/apikey.png|alt=apikey]]
 
-####CartoDB Dataset
+#### <a name="dataset"></a>CartoDB Dataset
 CartoPress works by syncing your WordPress data to a dataset (table) in CartoDB. It is best to let CartoPress create this dataset for you by entering a unique name in the field **'Table Name'** and clicking the **'Connect to CartoDB'** button.
 
 [[images/connectbutton.png|alt=Connect to CartoDB]]
@@ -23,7 +30,7 @@ A green checkmark will appear next to your dataset name after clicking **'OK.'**
 
 If you would like to use an existing dataset, please see the section "Using an Existing CartoDB Table."
 
-####Data Collection
+#### <a name="data_collection"></a>Data Collection
 You can choose which post types to add the CartoPress Geolocator to by checking the boxes under the **'Collect Data For:'** section. As of version 1.0, the options are **Posts**, **Pages** and **Media**. You must select at least one of these in order to use CartoPress (if you don't the geocoder will not appear, and there will be no way to save geo data).
 
 [[images/datacollect.png|alt=Collect Data For]]
@@ -35,6 +42,6 @@ The **Data Sync Options** sections contains additional attributes that are possi
 See the section ['Using Custom Fields'](Using-Custom-Fields) to learn how to add custom data to CartoDB.
 
 ---
-Next Topic:
+<a name="next"></a> Next Topic:
 
 [Using the CartoPress Geolocator](Using-the-CartoPress-Geolocator)
