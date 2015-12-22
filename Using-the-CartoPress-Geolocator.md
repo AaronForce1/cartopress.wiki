@@ -11,10 +11,15 @@ If you would like to sync a post to CartoDB, you must supply the location inform
 
 [[images/search.png|alt=Search]]
 
-You can select one of the location results and the geodata will automatically populate itself in the geo fields. Clicking on the **'X'** to the left of the "Search Results" text will hide the search results sidebar. You can toggle the sidebar by additionally clicking on the **'+'** button that appears in the top right corner of the map when the sidebar is collapsed.
+You can select one of the location results and the geo data will automatically populate itself in the geo fields. Clicking on the **'X'** to the left of the "Search Results" text will hide the search results sidebar. You can toggle the sidebar by additionally clicking on the **'+'** button that appears in the top right corner of the map when the sidebar is collapsed.
 
 The geo fields that are auto-populated by the search result will be highlighted with a blue outline to let you know which fields were populated.
 
 [[images/results-highlighted.png|alt=Auto-Populated Fields]]
 
 **Using your Current Location:** Alternatively, you use your current location by clicking on the current location button. Your browser will give a prompt asking if it is okay to share your location, and upon confirmation, the latitude and longitude will populate with your current location. The text "Current Location" will appear in the Display Name Field.
+
+#### Manually Inputting Geo Data
+You can easily input or manually edit search result data by enabling geo data editing. To do this, simply toggle the **'Allow Geo Data Editing' button located underneath the preview map. The geo fields will unlock and the background will change to white.
+
+[[images/manual-edit.png|alt=Enable Geo Data Editing]]
