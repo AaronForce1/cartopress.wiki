@@ -23,6 +23,9 @@ You can create a free CartoDB account by visiting [https://cartodb.com/signup](h
 
 The CartoPress Geocoder will appear on the edit screens for the post types that are checked in the settings. The easiest way to geocode is to input an address into the Search field and select one of the results. Note that not all of the geo-fields are required for syncing to CartoDB. At a minimum, only the latitude and longitude fields are required in order for the sync to work. A CartoDB ID will appear to the bottom-right of preview map when a post has been successfully synced to CartoDB.
 
+--
+See Also: [Using the CartoPress Geolocator](Using-the-CartoPress-Geolocator)
+
 ----
 #### <a name="faq3"><a/>How do I manually input geo data?
 
@@ -67,6 +70,9 @@ Unfortunately no, CartoPress will only sync data that is added or edited after t
 #### <a name="faq11"><a/>Can I use an existing CartoDB dataset?
 
 Yes, though it is recommended to start fresh. You can input an existing tablename in the CartoPress Settings, and you will get a prompt asking you to confirm the use of an existing dataset. Note that CartoPress uses a standard set of column names in order to sync to CartoDB and by confirming the use of an existing table, CartoPress will add these standardized columns to your table if they do not already exist. If you plan to use an existing table, you should make sure that your column names match exactly the column names used by CartoPress. Please see the documentation for a listing of these names. Also note that the WordPress Post ID is the joining attribute that allows syncing to occur. If your existing dataset does not have a column of Post IDs, then it is more than likely better to use a new dataset from scratch instead.
+
+--
+See Also: [Using the an Exising CartoDB Table]()
 
 ----
 #### <a name="faq12"><a/>How do I actually make a map?
