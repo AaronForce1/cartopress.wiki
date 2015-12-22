@@ -5,6 +5,7 @@ Welcome to CartoPress documentation. To get started, use the links to find a rel
 * [Installation](Installation)
 * [Settings Configuration](Settings-Configuration)
 * [Using the CartoPress Geolocator](Using-The-CartoPress-Geolocator)
+* [FAQs](Frequently-Asked-Questions)
 
 ----
 ###About CartoPress
