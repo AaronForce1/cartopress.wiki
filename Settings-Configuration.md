@@ -4,7 +4,6 @@
   * [CartoDB Authorization](#authorization)
   * [CartoDB Dataset](#dataset)
   * [Data Collection](#data_collection)
-
 * [Next Topic](#next)
 
 ### <a name="basic_setup"></a>Basic Setup
