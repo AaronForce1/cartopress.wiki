@@ -1,3 +1,4 @@
+###FAQs
 * [How do I create a CartoDB account?](#faq1)
 * [How do I geocode my posts?](#faq2)
 * [How do I manually input geo data?](#faq3)
