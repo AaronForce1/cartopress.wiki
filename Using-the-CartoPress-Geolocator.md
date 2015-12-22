@@ -40,3 +40,7 @@ Geo data will automatically save for the post when you save the post by clicking
 In addition, an admin notice will appear at the bottom of the geolocator.
 
 [[images/admin-notice1.png|alt=Admin Notice Success]]
+
+The post will then appear as a row in your CartoDB table.
+
+[[images/cartodb_table.png|alt=CartoDB Table]]
