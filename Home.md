@@ -1,6 +1,8 @@
 #CartoPress Documentation
 
-Welcome to CartoPress documentation. To get started, use the links to find a relevant topic:
+Welcome to CartoPress documentation. To get started, use the links in the sidebar to find a relevant topic.
+
+----
 
 * [About CartoPress](#about)
   * [Key Features](#key_features)
