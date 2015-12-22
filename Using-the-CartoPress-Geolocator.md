@@ -63,6 +63,3 @@ The settings panel provides some additional options for handling geo data. You c
 Since CartoPress pulls the geo field data from CartoDB after it is synced to CartoDB, it is possible to edit the geo data in CartoDB and have it sync back into WordPress. The Revert button is useful for resetting the data back to the WordPress data in case you change your mind.
 
 _Note: Only the geo data can be edited in CartoDB and synced back with WordPress. Any changes made to WordPress core data such as Post Content, Title, etc. in CartoDB, directly, will be lost the next time the post is updated from WordPress (unless of course you also make the change in WordPress)._
-
-----
-Next Topic:
