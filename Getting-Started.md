@@ -19,7 +19,11 @@ CartoPress authorizes changes to your CartoDB account using the API Key and your
 [[images/apikey.png|alt=apikey]]
 
 ####CartoDB Dataset
-CartoPress works by syncing your WordPress data to a dataset (table) in CartoDB. It is best to let CartoPress create this dataset for you by entering a unique name in the field **'Table Name'** and clicking the **'Connect to CartoDB'** button. If the dataset has been successfully created, you should receive an alert message saying:
+CartoPress works by syncing your WordPress data to a dataset (table) in CartoDB. It is best to let CartoPress create this dataset for you by entering a unique name in the field **'Table Name'** and clicking the **'Connect to CartoDB'** button.
+
+[[images/connectbutton.png|alt=Connect to CartoDB]]
+
+If the dataset has been successfully created, you should receive an alert message saying:
 
 _'Your table has been successfully created in your CartoDB account. Please note it may take a few moments to appear. If you are currently logged into your account, you may need to refresh your browser to see it among your datasets.'_
 
