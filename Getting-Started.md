@@ -16,7 +16,7 @@ Once you have the plugin activated and have a CartoDB account, navigate to **Set
 ####CartoDB Authorization
 CartoPress authorizes changes to your CartoDB account using the API Key and your username (also known as your subdomain). You must input your **'Username'** and **'API Key'** into the required fields. Your API Key can be found by logging into your CartoDB account and visiting https://username.cartodb.com/your_apps where _'username'_ is your CartoDB username.
 
-[[https://github.com/MasterBaideme1021/cartopress.wiki/blob/master/images/apikey.png|alt=apikey]]
+[[images/apikey.png|alt=apikey]]
 
 ####CartoDB Dataset
 CartoPress works by syncing your WordPress data to a dataset (table) in CartoDB. It is best to let CartoPress create this dataset for you by entering a unique name in the field **'Table Name'** and clicking the **'Connect to CartoDB'** button. If the dataset has been successfully created, you should receive an alert message saying:
