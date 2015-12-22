@@ -19,6 +19,7 @@ The geo fields that are auto-populated by the search result will be highlighted 
 
 **Using your Current Location:** Alternatively, you use your current location by clicking on the current location button. Your browser will give a prompt asking if it is okay to share your location, and upon confirmation, the latitude and longitude will populate with your current location. The text "Current Location" will appear in the Display Name Field.
 
+----
 #### Manually Inputting Geo Data
 You can easily input or manually edit search result data by enabling geo data editing. To do this, simply toggle the **'Allow Geo Data Editing' button located underneath the preview map. The geo fields will unlock and the background will change to white.
 
