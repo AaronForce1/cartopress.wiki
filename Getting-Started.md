@@ -40,4 +40,4 @@ The **Data Sync Options** sections contains additional attributes that are possi
 
 [[images/datasync.png|alt=Data Sync]]
 
-_See the section ['Using Custom Fields'](Using-Custom-Fields) to learn how to use add custom data to CartoDB._
+See the section ['Using Custom Fields'](Using-Custom-Fields) to learn how to add custom data to CartoDB.
