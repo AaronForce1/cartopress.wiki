@@ -16,7 +16,7 @@
 ----
 #### <a name="faq1"><a/>How do I create a CartoDB account?
 
-You can create a free CartoDB account [here](https://cartodb.com/signup).
+You can create a free CartoDB account by visiting [https://cartodb.com/signup](https://cartodb.com/signup).
 
 ----
 #### <a name="faq2"><a/>How do I geocode my posts?
