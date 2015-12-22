@@ -7,6 +7,7 @@ Welcome to CartoPress documentation. To get started, use the links in the sideba
 * [About CartoPress](#about)
   * [Key Features](#key_features)
   * [Benefits of CartoDB](#cartodb_benefits)
+* [See Also](#see_also)
 
 ----
 ### <a name="about"></a>About CartoPress
@@ -34,7 +35,7 @@ CartoPress is a plugin for WordPress that links CartoDB, an open-source and API-
 * CartoDB is an open-source platform and offers a free account providing a wide range of abilities for individual users, while upgraded accounts offer enterprise-ready solutions
 
 ----
-See Topic:
+#### <a name="see_also"></a>See Also:
 
 * [Installation](Installation)
 * [Settings Configuration](Settings-Configuration)
