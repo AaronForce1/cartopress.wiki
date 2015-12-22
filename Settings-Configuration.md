@@ -37,4 +37,4 @@ See the section ['Using Custom Fields'](Using-Custom-Fields) to learn how to add
 ---
 Next Topic:
 
-[Using the CartoPress Geolocator]()
+[Using the CartoPress Geolocator](Using-the-CartoPress-Geolocator)
