@@ -20,7 +20,23 @@ The geo fields that are auto-populated by the search result will be highlighted 
 **Using your Current Location:** Alternatively, you use your current location by clicking on the current location button. Your browser will give a prompt asking if it is okay to share your location, and upon confirmation, the latitude and longitude will populate with your current location. The text "Current Location" will appear in the Display Name Field.
 
 ----
+#### Adding a Summary Description
+CartoPress comes with a built-in meta field for inputting a custom summary description. This is intended to be an optional field for adding an extra description. However, if you would prefer to you the existing Post Excerpt, just leave the summary description blank and the excerpt will sync in its place. If both the summary description field and the post excerpt fields are blanks, a summary will be created by using the first 55 words for the Post Content.
+
+[[images/summary.png|alt=Summary Description]]
+
+----
 #### Manually Inputting Geo Data
 You can easily input or manually edit search result data by enabling geo data editing. To do this, simply toggle the **'Allow Geo Data Editing' button located underneath the preview map. The geo fields will unlock and the background will change to white.
 
 [[images/manual-edit.png|alt=Enable Geo Data Editing]]
+
+----
+#### Saving and Publishing
+Geo data will automatically save for the post when you save the post by clicking on the **'Update'** button (or Publish if it is a new post). As long as the post status is set to _'Publish'_, and the latitude and longitude are set, the information should sync with CartoDB. When the post is finished saving, the **'CartoDB ID'** will appear next to the settings panel toggle.
+
+[[images/cartodb_id.png|alt=CartoDB ID]]
+
+In addition, an admin notice will appear at the bottom of the geolocator.
+
+[[images/admin-notice1.png|alt=Admin Notice Success]]
