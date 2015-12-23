@@ -1,7 +1,13 @@
 #Using an Existing CartoDB Table
 
+* [CartoPress-ified Column Names](#col_names)
+* [Post Id](#post_id)
+* [CartoDB Generated Columns](#generated_cols)
+* [Bulk Action Tools](#bulk_actions)
+
 It is recommended to start with a clean slate when using CartoPress, but if you know what you are doing, it is possible to use an existing table. The main reason you would want to use and existing table is if you have a table that already contains geo data that you would like to use — especially if you have a lot of posts.
 
+#### <a name="col_names"></a>CartoPress-ified Column Names
 You can easily use an existing table by uploading the dataset to CartoDB. In the CartoPress settings you should use this dataset name as the table name. When you click the **'Connect to CartoDB'** button you will be asked to confirm that you would like to use an existing table. If you click **'OK'**, CartoPress will ensure the following columns exist in the dataset:
 
 * name = _cp_post_id_, column type = _integer_, corresponds to the WP Post ID
@@ -30,10 +36,13 @@ You can easily use an existing table by uploading the dataset to CartoDB. In the
 
 If any of these columns are not already present in the existing dataset they will be created automatically. You should be sure to rename any columns containing the corresponding data exactly to the CartoPress pre-defined name or else a new column will be created with that name instead.
 
-####Post ID
-The WordPress Post ID, located in the **'cp_post_id column'**, is the joining attribute between CartoDB and WordPress. If you want your existing dataset to sync appropriately, your dataset should have this column present.
+#### <a name="post_id"></a>Post ID
+The WordPress Post ID, located in the **'cp_post_id'** column, is the joining attribute between CartoDB and WordPress. If you want your existing dataset to sync appropriately, your dataset should have this column present.
 
-####CartoDB Generated Columns
+#### <a name="generated_cols"></a>CartoDB Generated Columns
 Also note that CartoDB will also automatically add the **'cartodb_id'** and **'the_geom'** columns to your dataset. The 'cartodb_id' is the unique id for the CartoDB dataset. This does not correspond to the 'cp_post_id' column, though both are unique IDs.
 
-The column the_geom' is a special data type call _geometry_ which is used to actually generate the points on the map. When you import your dataset to CartoDB, assuming that you have lat/long data already in their own columns, CartoDB can generate the_geom column using it's built-in georeference tool. See the CartoDB documentation for more information.
+The column the_geom' is a special data type call _geometry_ which is used to actually generate the points on the map. When you import your dataset to CartoDB, assuming that you have lat/long data already in their own columns, CartoDB can generate the_geom column using it's built-in georeference tool. See the [CartoDB documentation](http://docs.cartodb.com/) for more information.
+
+#### <a name="bulk_actions"></a>Bulk Action Tools
+CartoPress installs custom Bulk Actions for Deleting and Restoring to CartoDB. The **'Restore to CartoDB'** action can be used for syncing posts to CartoDB. Assuming that you have an existing dataset containing at least the Post ID and lat/long data, it should be possible to sync other core WordPress data to CartoDB using the Restore tool.
