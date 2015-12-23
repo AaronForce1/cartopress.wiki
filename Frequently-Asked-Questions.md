@@ -72,10 +72,12 @@ Unfortunately no, CartoPress will only sync data that is added or edited after t
 ----
 #### <a name="faq11"><a/>Can I use an existing CartoDB dataset?
 
-Yes, though it is recommended to start fresh. You can input an existing tablename in the CartoPress Settings, and you will get a prompt asking you to confirm the use of an existing dataset. Note that CartoPress uses a standard set of column names in order to sync to CartoDB and by confirming the use of an existing table, CartoPress will add these standardized columns to your table if they do not already exist. If you plan to use an existing table, you should make sure that your column names match exactly the column names used by CartoPress. Please see the documentation for a listing of these names. Also note that the WordPress Post ID is the joining attribute that allows syncing to occur. If your existing dataset does not have a column of Post IDs, then it is more than likely better to use a new dataset from scratch instead.
+Yes, though it is recommended to start fresh. You can input an existing tablename in the CartoPress Settings, and you will get a prompt asking you to confirm the use of an existing dataset. Note that CartoPress uses a standard set of column names in order to sync to CartoDB and by confirming the use of an existing table, CartoPress will add these standardized columns to your table if they do not already exist. If you plan to use an existing table, you should make sure that your column names match exactly the column names used by CartoPress. Please see the [documentation](Using-an-Existing-CartoDB-Table) for a listing of these names. 
+
+Also note that the WordPress Post ID is the joining attribute that allows syncing to occur. If your existing dataset does not have a column of Post IDs, then it is more than likely better to use a new dataset from scratch instead.
 
 --
-See Also: [Using the an Exising CartoDB Table]()
+See Also: [Using the an Exising CartoDB Table](Using-an-Existing-CartoDB-Table)
 
 ----
 #### <a name="faq12"><a/>How do I actually make a map?
