@@ -66,4 +66,5 @@ _Note: Only the geo data can be edited in CartoDB and synced back with WordPress
 
 ----
 Next Topic:
+
 [Using the Custom Bulk Actions](Using-the-Custom-Bulk-Actions)
