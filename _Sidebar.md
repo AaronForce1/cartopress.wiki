@@ -8,6 +8,6 @@ Getting Started
 
 For Developers
 * [Using an Existing CartoDB Table](Using-an-Existing-CartoDB-Table)
-* [PHP Generated Documentation](http://hallisey.github.io/cartopress/documentation/)
+* [PHP API Generated Documentation](http://hallisey.github.io/cartopress/documentation/)
 
 [Frequently Asked Questions](Frequently-Asked-Questions)
