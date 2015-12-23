@@ -35,6 +35,7 @@ You can easily use an existing table by uploading the dataset to CartoDB. In the
 * name = _cp_geo_displayname_, column type = _text_, corresponds to the geo field display name
 
 If any of these columns are not already present in the existing dataset they will be created automatically. You should be sure to rename any columns containing the corresponding data exactly to the CartoPress pre-defined name or else a new column will be created with that name instead.
+
 --
 See also [cartopress_cartopressify_table](http://hallisey.github.io/cartopress/documentation/classes/cartopress_sync.html#method_cartopress_cartopressify_table) in the PHP API generated documentation
 
