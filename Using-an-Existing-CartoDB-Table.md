@@ -1,7 +1,7 @@
 #Using an Existing CartoDB Table
 
 * [CartoPress-ified Column Names](#col_names)
-* [Post Id](#post_id)
+* [Post ID](#post_id)
 * [CartoDB Generated Columns](#generated_cols)
 * [Bulk Action Tools](#bulk_actions)
 
