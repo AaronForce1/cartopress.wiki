@@ -5,6 +5,7 @@ Getting Started
 * [Settings Configuration](Settings-Configuration)
   * [Using Custom Fields](Using-Custom-Fields)
 * [Using the CartoPress Geolocator](Using-the-CartoPress-Geolocator)
+* [Using the Custom Bulk Actions](Using-the-Custom-Bulk-Actions)
 
 For Developers
 * [Using an Existing CartoDB Table](Using-an-Existing-CartoDB-Table)
