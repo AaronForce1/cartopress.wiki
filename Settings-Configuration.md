@@ -34,7 +34,7 @@ You can choose which post types to add the CartoPress Geolocator to by checking 
 
 [[images/datacollect.png|alt=Collect Data For]]
 
-The **Data Sync Options** sections contains additional attributes that are possible to sync to CartoDB. CartoPress will automatically sync the _Post Title, Summary Description, Permalink, Post Date,+ and all _Geo Data_ to your CartoDB account. You may also select from _Post Content, Categories, Tags, Featured Image, Post Format, Author,_ and _Custom Fields_. 
+The **Data Sync Options** sections contains additional attributes that are possible to sync to CartoDB. CartoPress will automatically sync the _Post Title, Summary Description, Permalink, Post Date,_ and all _Geo Data_ to your CartoDB account. You may also select from _Post Content, Categories, Tags, Featured Image, Post Format, Author,_ and _Custom Fields_. 
 
 [[images/datasync.png|alt=Data Sync]]
 
