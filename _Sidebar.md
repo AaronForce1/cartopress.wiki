@@ -7,6 +7,7 @@ Getting Started
 * [Using the CartoPress Geolocator](Using-the-CartoPress-Geolocator)
 
 For Developers
+* [Using an Existing CartoDB Table](Using-an-Existing-CartoDB-Table)
 * [PHP Generated Documentation](http://hallisey.github.io/cartopress/documentation/)
 
 [Frequently Asked Questions](Frequently-Asked-Questions)
