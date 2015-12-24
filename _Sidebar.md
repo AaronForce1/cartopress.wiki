@@ -11,5 +11,5 @@ For Developers
 * [Using an Existing CartoDB Table](Using-an-Existing-CartoDB-Table)
 * [PHP API Generated Documentation](http://hallisey.github.io/cartopress/documentation/)
 
-[Frequently Asked Questions](Frequently-Asked-Questions) \n
+[Frequently Asked Questions](Frequently-Asked-Questions)
 [Terms of Service](Terms-of-Service)
