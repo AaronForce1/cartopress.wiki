@@ -12,4 +12,5 @@ For Developers
 * [PHP API Generated Documentation](http://hallisey.github.io/cartopress/documentation/)
 
 [Frequently Asked Questions](Frequently-Asked-Questions)
+
 [Terms of Service](Terms-of-Service)
