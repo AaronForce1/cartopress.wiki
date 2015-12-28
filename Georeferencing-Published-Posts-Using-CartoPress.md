@@ -32,9 +32,11 @@ You can also remove all of the columns except for the Post ID column (wp_ID) and
 --- 
 
 ####Step 3: Setup the geo fields
-In the example site, I happen to have geodata all over the place. 90% of the posts contain geo information in the Post Title and follow a pattern: "I'm From [[Location]]". So I will duplicate the Post Title column, renaming it **‘Location’**, sort it alphabetically, and use the Find and Replace tool in Excel to ensure that only address information is present in the column by removing the rest of the string. The rest of the posts have geodata in either a tag, an associated URL located in a custom field, or directly in the Post Content. I also saved those columns so I can manually input the addresses into the Location column. See the screenshot below:
+In the example site, I happen to have geodata all over the place. 90% of the posts contain geo information in the Post Title and follow a pattern: "I'm From {{Location}}". So I will duplicate the Post Title column, renaming it **‘Location’**, sort it alphabetically, and use the Find and Replace tool in Excel to ensure that only address information is present in the column by removing the rest of the string. The rest of the posts have geodata in either a tag, an associated URL located in a custom field, or directly in the Post Content. I also saved those columns so I can manually input the addresses into the Location column. See the screenshots below:
 
 [[images/tutorial3.png]]
+
+[[images/tutorial4.png]]
 
 If you have address information saved in separate fields, that is okay too. Just follow the next step to make sure the column names are named appropriately.
 
