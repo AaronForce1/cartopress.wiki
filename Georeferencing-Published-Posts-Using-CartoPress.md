@@ -16,7 +16,9 @@ If you have a large site and want to start using CartoPress, it can be a dauntin
 ####Step 1: Obtain a CSV file of your WordPress site
 CartoPress requires latitude and longitude data in order for posts to sync to CartoDB. In addition, the Post ID for the WordPress post is used to link the two databases together. So, at the bare minimum, your existing table should have a column for the Post ID and a column for the geotagged address or separate columns for latitude and longitude. The CSV file will be used to isolate this data. There are several plugins that allow you to download a CSV of your WordPress data. This example will use [WP CSV](https://wordpress.org/plugins/wp-csv/) to make a CSV of the example site. This plugin should give you all of the fields that you need, but try with another plugin if it doesn’t.
 
-Go to **WP CSV > Export** and export a CSV
+In order to download a CSV using WP CSV, go to **WP CSV > Export** and press the **'Export'** button. When the status bar reaches 100%, click the 'Download' link.
+
+[[images/tutorial1.png]]
 
  
 
