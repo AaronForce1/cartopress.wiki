@@ -1,8 +1,10 @@
 #Georeferencing Published Posts Using CartoPress
 
-If you have a large pre-existing site and want to start using CartoPress, it can be a daunting task to manually add geodata to each of your existing posts using the CartoPress Geolocator. It can be very time consuming to open each of your published posts, inputting geodata into CartoPress and saving each post. This is the main reason you might want to use an existing table in CartoDB instead of starting from a clean slate – especially if you already have spent time geotagging your posts with an address or lat/long info either in a custom field or using another plugin. 
+If you have a large pre-existing site and want to start using CartoPress, it can be a daunting task to manually add geodata to each of your existing posts using the CartoPress Geolocator. It can be very time consuming to open each of your published posts, inputting geodata into CartoPress and saving each post. This is the main reason you might want to [use an existing table in CartoDB](Using-an-Existing-CartoDB-Table) instead of starting from a clean slate – especially if you already have spent time geotagging your posts with an address or lat/long infomation, either in a custom field, or by using another plugin. 
 
-This tutorial is meant to function as a general guide and not a step-by-step approach. As everyone’s site and data is different, some manual work will inevitably need to be done to get your data the way it needs to be. The whole process will likely need to be modified for your own purpose.
+**This tutorial is meant to function as a general guide and not a step-by-step approach.** As everyone’s site is different, some manual work will inevitably need to be done to format your data the way it needs to be. The process outlined in this guide will likely need to be modified to suit your own purpose.
+
+###Outline
 
 ----
 * Step 1:
@@ -10,10 +12,10 @@ This tutorial is meant to function as a general guide and not a step-by-step app
 * Step 3:
 ----
 
-Step 1: Obtain a CSV file of your WordPress site
-CartoPress requires latitude and longitude data in order for posts to sync to CartoDB. In addition, the Post ID for the WordPress post is used to link the two databases together. So at the bare minimum your existing table should have a column for the Post ID and a column for the geotagged address or separate columns for latitude and longitude. The CSV will be used to isolate this data. There are several plugins that allow you to download a CSV of your WordPress data. This example will use WP CSV (https://wordpress.org/plugins/wp-csv/) to make a CSV of my site. This plugin should give you all of the fields that you need, but try with another plugin if it doesn’t.
+####Step 1: Obtain a CSV file of your WordPress site
+CartoPress requires latitude and longitude data in order for posts to sync to CartoDB. In addition, the Post ID for the WordPress post is used to link the two databases together. So, at the bare minimum, your existing table should have a column for the Post ID and a column for the geotagged address or separate columns for latitude and longitude. The CSV file will be used to isolate this data. There are several plugins that allow you to download a CSV of your WordPress data. This example will use [WP CSV](https://wordpress.org/plugins/wp-csv/) to make a CSV of the example site. This plugin should give you all of the fields that you need, but try with another plugin if it doesn’t.
 
-Go to WP CSV > Export and export a CSV
+Go to **WP CSV > Export** and export a CSV
 
  
 
