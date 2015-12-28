@@ -1,15 +1,16 @@
 #Georeferencing Published Posts Using CartoPress
 
-If you have a large pre-existing site and want to start using CartoPress, it can be a daunting task to manually add geodata to each of your existing posts using the CartoPress Geolocator. It can be very time consuming to open each of your published posts, inputting geodata into CartoPress and saving each post. This is the main reason you might want to [use an existing table in CartoDB](Using-an-Existing-CartoDB-Table) instead of starting from a clean slate – especially if you already have spent time geotagging your posts with an address or lat/long infomation, either in a custom field, or by using another plugin. 
+If you have a large site and want to start using CartoPress, it can be a daunting task to manually add geodata to each of your existing published posts using the CartoPress Geolocator. It can be very time consuming to open each of your published posts, inputting geodata into CartoPress and save each post. This is the main reason you might want to [use an existing table in CartoDB](Using-an-Existing-CartoDB-Table) instead of starting from a clean slate – especially if you already have spent time geotagging your posts with an address or lat/long infomation, either in a custom field, or by using another plugin.
 
 **This tutorial is meant to function as a general guide and not a step-by-step approach.** As everyone’s site is different, some manual work will inevitably need to be done to format your data the way it needs to be. The process outlined in this guide will likely need to be modified to suit your own purpose.
 
-###Outline
-
 ----
+
+#####Outline
 * Step 1:
 * Step 2:
 * Step 3:
+
 ----
 
 ####Step 1: Obtain a CSV file of your WordPress site
