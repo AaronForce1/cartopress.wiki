@@ -16,26 +16,31 @@ If you have a large site and want to start using CartoPress, it can be a dauntin
 ####Step 1: Obtain a CSV file of your WordPress site
 CartoPress requires latitude and longitude data in order for posts to sync to CartoDB. In addition, the Post ID for the WordPress post is used to link the two databases together. So, at the bare minimum, your existing table should have a column for the Post ID and a column for the geotagged address or separate columns for latitude and longitude. The CSV file will be used to isolate this data. There are several plugins that allow you to download a CSV of your WordPress data. This example will use [WP CSV](https://wordpress.org/plugins/wp-csv/) to make a CSV of the example site. This plugin should give you all of the fields that you need, but try with another plugin if it doesn’t.
 
-In order to download a CSV using WP CSV, go to **WP CSV > Export** and press the **'Export'** button. When the status bar reaches 100%, click the 'Download' link.
+In order to download a CSV using WP CSV, go to **WP CSV > Export** and press the **'Export'** button. When the status bar reaches 100%, click the **'Download'** link.
 
 [[images/tutorial1.png]]
 
- 
+---
 
+####Step 2: Use Excel or another spreadsheet tool to edit the CSV to remove unnecessary data
+Open the CSV file that you just downloaded. The CSV will include posts types and posts statuses in your database. Since CartoPress will only sync _‘Published’_ posts, we need to delete all rows that do not have _‘Publish’_ as the Post Status. For this example, I am only interested in the _‘Post’_ Post Type as well, so I will also remove all rows that do not have the ‘Post’ post type. Using Excel, you can easily sort the CSV by header label to make it easy to isolate published posts.
 
-Step 2: Use Excel or another spreadsheet tool to edit the CSV to remove unnecessary data
-Open the CSV file that you just downloaded. The CSV will include all posts type and posts statuses. CartoPress will only sync ‘Published’ posts so we need to delete all rows that do not have ‘Publish’ as the Post Status. For this example, I am only interested in the ‘Post’ Post Type as well, so I will also remove all rows that do not have the ‘Post’ post type. This can easily be achieved by sorting the appropriate headers.
+You can also remove all of the columns except for the Post ID column (wp_ID) and the column(s) that contain your address information or other geoata. You can optionally choose to save whatever columns that you choose, but keep in mind that CartoPress can automatically sync Post Title, Post Content, Permalink, Categories, Date, Tags, Author, Featured Image URL, and Post Format, so it is not necessary to save those. If you have geodata saved in a custom field, you can find it in a column that starts with **‘cf_’**, or **‘cf__’** (two underscores) if another plugin has saved it to a hidden custom field.
 
-You can also remove all of the columns except for the Post ID column and the column(s) contain your address or geo information. You can optionally choose to save whatever columns that you choose, but CartoPress can automatically sync Post Title, Post Content, Permalink, Categories, Date, Tags, Author, Featured Image URL,  and Post Format, so it is not necessary to save those. If you have geo data saved in a custom field, you can find it in a column that starts with ‘cf_’ or ‘cf__’ if another plugin has saved it to a hidden custom field.
- 
+[[images/tutorial2.png]]
 
-Step 3: Setup the geo fields
-On my site, I happen to have geo data all over the place. However, 90% of the posts contain geo information in the Post Title and follow a pattern. So I will duplicate the Post Title column, renaming it ‘Location,’ sort it alphabetically, and use the Find and Replace tool to ensure the only address information is present in the column. The rest of the posts have geo data in either a tag, an associated URL, or directly in the post content, so I saved those columns as well so I can manually input the addresses into the Location column. The screenshot below shows the formatted location fields that come from the post title, and some empty fields that I will need to manually enter location information after finding it the post content or another of the fields that I saved.
-  
+--- 
 
-If you have geo information saved in separate fields, that is okay too. Just follow the next step to make sure the column names are named appropriately.
+####Step 3: Setup the geo fields
+In the example site, I happen to have geodata all over the place. 90% of the posts contain geo information in the Post Title and follow a pattern: "I'm From [[Location]]". So I will duplicate the Post Title column, renaming it **‘Location’**, sort it alphabetically, and use the Find and Replace tool in Excel to ensure that only address information is present in the column by removing the rest of the string. The rest of the posts have geodata in either a tag, an associated URL located in a custom field, or directly in the Post Content. I also saved those columns so I can manually input the addresses into the Location column. See the screenshot below:
 
-Step 4: Rename the column names
+[[images/tutorial3.png]]
+
+If you have address information saved in separate fields, that is okay too. Just follow the next step to make sure the column names are named appropriately.
+
+---
+
+####Step 4: Rename the column names
 Now that I have a column with the address information, I am going to go ahead and delete the rest of the columns except for the Post ID and my single address column. If you have the address information in multiple columns (or even better latitude and longitude in separate columns), you should rename the columns to the CartoPress standard column names. Here is a reference for the standard column names: https://github.com/MasterBaideme1021/cartopress/wiki/Using-an-Existing-CartoDB-Table
 
 So if you have latitude and longitude you should names the columns cp_geo_lat and cp_geo_long respectively. If you have a column that you would like to you use for the Display Name or separate columns for City, State, Country, Postal Code, Street, etc. you should rename those columns to their respective CartoPress names.
