@@ -1,0 +1,217 @@
+#Georeferencing Published Posts Using CartoPress
+
+If you have a large pre-existing site and want to start using CartoPress, it can be a daunting task to manually add geodata to each of your existing posts using the CartoPress Geolocator. It can be very time consuming to open each of your published posts, inputting geodata into CartoPress and saving each post. This is the main reason you might want to use an existing table in CartoDB instead of starting from a clean slate – especially if you already have spent time geotagging your posts with an address or lat/long info either in a custom field or using another plugin. 
+
+This tutorial is meant to function as a general guide and not a step-by-step approach. As everyone’s site and data is different, some manual work will inevitably need to be done to get your data the way it needs to be. The whole process will likely need to be modified for your own purpose.
+
+----
+* Step 1:
+* Step 2:
+* Step 3:
+----
+
+Step 1: Obtain a CSV file of your WordPress site
+CartoPress requires latitude and longitude data in order for posts to sync to CartoDB. In addition, the Post ID for the WordPress post is used to link the two databases together. So at the bare minimum your existing table should have a column for the Post ID and a column for the geotagged address or separate columns for latitude and longitude. The CSV will be used to isolate this data. There are several plugins that allow you to download a CSV of your WordPress data. This example will use WP CSV (https://wordpress.org/plugins/wp-csv/) to make a CSV of my site. This plugin should give you all of the fields that you need, but try with another plugin if it doesn’t.
+
+Go to WP CSV > Export and export a CSV
+
+ 
+
+
+Step 2: Use Excel or another spreadsheet tool to edit the CSV to remove unnecessary data
+Open the CSV file that you just downloaded. The CSV will include all posts type and posts statuses. CartoPress will only sync ‘Published’ posts so we need to delete all rows that do not have ‘Publish’ as the Post Status. For this example, I am only interested in the ‘Post’ Post Type as well, so I will also remove all rows that do not have the ‘Post’ post type. This can easily be achieved by sorting the appropriate headers.
+
+You can also remove all of the columns except for the Post ID column and the column(s) contain your address or geo information. You can optionally choose to save whatever columns that you choose, but CartoPress can automatically sync Post Title, Post Content, Permalink, Categories, Date, Tags, Author, Featured Image URL,  and Post Format, so it is not necessary to save those. If you have geo data saved in a custom field, you can find it in a column that starts with ‘cf_’ or ‘cf__’ if another plugin has saved it to a hidden custom field.
+ 
+
+Step 3: Setup the geo fields
+On my site, I happen to have geo data all over the place. However, 90% of the posts contain geo information in the Post Title and follow a pattern. So I will duplicate the Post Title column, renaming it ‘Location,’ sort it alphabetically, and use the Find and Replace tool to ensure the only address information is present in the column. The rest of the posts have geo data in either a tag, an associated URL, or directly in the post content, so I saved those columns as well so I can manually input the addresses into the Location column. The screenshot below shows the formatted location fields that come from the post title, and some empty fields that I will need to manually enter location information after finding it the post content or another of the fields that I saved.
+  
+
+If you have geo information saved in separate fields, that is okay too. Just follow the next step to make sure the column names are named appropriately.
+
+Step 4: Rename the column names
+Now that I have a column with the address information, I am going to go ahead and delete the rest of the columns except for the Post ID and my single address column. If you have the address information in multiple columns (or even better latitude and longitude in separate columns), you should rename the columns to the CartoPress standard column names. Here is a reference for the standard column names: https://github.com/MasterBaideme1021/cartopress/wiki/Using-an-Existing-CartoDB-Table
+
+So if you have latitude and longitude you should names the columns cp_geo_lat and cp_geo_long respectively. If you have a column that you would like to you use for the Display Name or separate columns for City, State, Country, Postal Code, Street, etc. you should rename those columns to their respective CartoPress names.
+ 
+If you have latitude and longitude columns, you’re already ahead of the game and can skip ahead to Step 6. If you only have address information like me, you will have to take steps to georeference the address information to get the latitude and longitude.
+
+Step 5: Georeference the Addresses
+There multiple methods for georeferencing your address column(s). The easiest way is to upload your CSV to CartoDB and use the built-in georeference tool. You can select which columns contain your address information. The drawback of using CartoDB is that 1) CartoDB places limits on how much georeferencing you can do in a month, 2) CartoDB will place the lat/long data in “the_geom” column and “the_geom_webmercator” and additional work will need to be done to separate into separate lat/long fields and 3) If you want to also sync the other geo fields, you will have to manually input them if you don't already have them.
+
+Since CartoPress uses Nominatim as the georeferencing ensign in the Geolocator, I am going to write a script that uses the same API to search each address and then parse the result into separate columns. I first used an online tool to covert my CSV to JSON data. Here is an example Python script which parses the location information from my Location column into rows. I just printed to the console instead of making a new CSV, but you could modify this script to output a CSV if you wish.
+
+CODE
+#import the required modules
+import exceptions, logging
+import urllib2, json, csv, requests
+
+
+#source json
+urlData = "ifd.json"
+csvfile = 'data_processed.csv'
+#main harvest
+def parse_json(urlData):
+    #open the json
+    with open(urlData) as data:
+        # Use the json module to load the string data into a dictionary
+        json_data = json.load(data)
+        
+        #defining the main level variables that will be pulled into CartoDB
+        for i in json_data:
+            id = i["cp_post_id"]
+            location = i["location"]
+            
+            osm_query = "http://nominatim.openstreetmap.org/search?q="+location+"&addressdetails=1&format=json" 
+            # Open the URL and read the data
+            r = requests.get(osm_query, headers={'Accept-Language': 'en'})
+            geo = r.json()
+            
+            try:
+                cp_geo_displayname = geo[0]['display_name']
+                cp_geo_lat = geo[0]['lat']
+                cp_geo_long = geo[0]['lon']
+                
+                cp_geo_adminlevel0_country = geo[0]['address']['country']
+                
+                if 'state' in geo[0]['address']:
+                   cp_geo_adminlevel1_st_prov_region = geo[0]['address']['state']
+                elif 'province' in geo[0]['address']:
+                   cp_geo_adminlevel1_st_prov_region = geo[0]['address']['province']
+                elif 'region' in geo[0]['address']:
+                   cp_geo_adminlevel1_st_prov_region = geo[0]['address']['region']
+                else:
+                    if 'state' in geo[1]['address']:
+                       cp_geo_displayname = geo[1]['display_name']
+                       cp_geo_lat = geo[1]['lat']
+                       cp_geo_long = geo[1]['lon']
+                       cp_geo_adminlevel0_country = geo[1]['address']['country']
+                       cp_geo_adminlevel1_st_prov_region = geo[1]['address']['state']
+                    elif 'province' in geo[1]['address']:
+                       cp_geo_displayname = geo[1]['display_name']
+                       cp_geo_lat = geo[1]['lat']
+                       cp_geo_long = geo[1]['lon']
+                       cp_geo_adminlevel0_country = geo[1]['address']['country']
+                       cp_geo_adminlevel1_st_prov_region = geo[1]['address']['province']
+                    elif 'region' in geo[1]['address']:
+                       cp_geo_displayname = geo[1]['display_name']
+                       cp_geo_lat = geo[1]['lat']
+                       cp_geo_long = geo[1]['lon']
+                       cp_geo_adminlevel0_country = geo[1]['address']['country']
+                       cp_geo_adminlevel1_st_prov_region = geo[1]['address']['region']
+                    else:    
+                        cp_geo_adminlevel1_st_prov_region = 'NULL'
+                
+                if (cp_geo_displayname == geo[0]['display_name']):
+                    if 'county' in geo[0]['address']:
+                       cp_geo_adminlevel2_county = geo[0]['address']['county']
+                    else:
+                        cp_geo_adminlevel2_county = "NULL"
+                elif (cp_geo_displayname == geo[1]['display_name']):
+                    if 'county' in geo[1]['address']:
+                       cp_geo_adminlevel2_county = geo[1]['address']['county']
+                    else:
+                        cp_geo_adminlevel2_county = "NULL"
+                
+                if (cp_geo_displayname == geo[0]['display_name']):
+                    if 'city' in geo[0]['address']:
+                        cp_geo_adminlevel3_city = geo[0]['address']['city']
+                    elif 'town' in geo[0]['address']:
+                        cp_geo_adminlevel3_city = geo[0]['address']['town']
+                    elif 'locality' in geo[0]['address']:
+                        cp_geo_adminlevel3_city = geo[0]['address']['locality']
+                    else:
+                        cp_geo_adminlevel3_city = "NULL"
+                elif (cp_geo_displayname == geo[1]['display_name']):
+                    if 'city' in geo[0]['address']:
+                        cp_geo_adminlevel3_city = geo[1]['address']['city']
+                    elif 'town' in geo[0]['address']:
+                        cp_geo_adminlevel3_city = geo[1]['address']['town']
+                    elif 'locality' in geo[0]['address']:
+                        cp_geo_adminlevel3_city = geo[1]['address']['locality']
+                    else:
+                        cp_geo_adminlevel3_city = "NULL"
+                
+                if (cp_geo_displayname == geo[0]['display_name']):
+                    if 'village' in geo[0]['address']:        
+                        cp_geo_adminlevel4_vill_neigh = geo[0]['address']['village']
+                    elif 'suburb' in geo[0]['address']:        
+                        cp_geo_adminlevel4_vill_neigh = geo[0]['address']['suburb']
+                    elif 'hamlet' in geo[0]['address']:        
+                        cp_geo_adminlevel4_vill_neigh = geo[0]['address']['hamlet']
+                    elif 'neighbourhood' in geo[0]['address']:        
+                        cp_geo_adminlevel4_vill_neigh = geo[0]['address']['neighbourhood']
+                    else:
+                        cp_geo_adminlevel4_vill_neigh = "NULL" 
+                elif (cp_geo_displayname == geo[1]['display_name']):
+                    if 'village' in geo[0]['address']:        
+                        cp_geo_adminlevel4_vill_neigh = geo[1]['address']['village']
+                    elif 'suburb' in geo[0]['address']:        
+                        cp_geo_adminlevel4_vill_neigh = geo[1]['address']['suburb']
+                    elif 'hamlet' in geo[0]['address']:        
+                        cp_geo_adminlevel4_vill_neigh = geo[1]['address']['hamlet']
+                    elif 'neighbourhood' in geo[0]['address']:        
+                        cp_geo_adminlevel4_vill_neigh = geo[1]['address']['neighbourhood']
+                    else:
+                        cp_geo_adminlevel4_vill_neigh = "NULL" 
+                        
+            except:
+                cp_geo_displayname = "MANUAL: " + str(location)
+                cp_geo_lat = "NULL"
+                cp_geo_long = "NULL"
+                cp_geo_adminlevel0_country = "NULL"
+                cp_geo_adminlevel1_st_prov_region = "NULL"
+                cp_geo_adminlevel2_county = "NULL"
+                cp_geo_adminlevel3_city = "NULL"
+                cp_geo_adminlevel4_vill_neigh = "NULL"
+            
+            row = [str(id), str(cp_geo_displayname), str(cp_geo_lat), str(cp_geo_long), str(cp_geo_adminlevel0_country), str(cp_geo_adminlevel1_st_prov_region), str(cp_geo_adminlevel2_county), str(cp_geo_adminlevel3_city), str(cp_geo_adminlevel4_vill_neigh)]
+            print row
+
+                   
+#the main function
+if __name__ == "__main__":
+    parse_json(urlData)
+
+
+
+Step 6: Import your CSV to CartoDB
+Using the script above, I was able to create a new CSV file containing columns for cp_post_id, cp_geo_displayname, cp_geo_lat, cp_geo_long cp_geo_adminlevel0_country, cp_geo_adminlevel1_st_prov_region, cp_geo_adminlevel2_county, cp_geo_adminlevel3_city, and cp_geo_adminlevel4_vill_neigh. 
+
+It always a good idea to give everything a last scan to make sure the script outputted everything correctly. I had created a fallback for the display name in case the address turned up no results with the text ‘MANUAL’ so I knew to manually georeference those afterward. Also, while most of the time the result that I wanted the very first one, occasionally that led to unexpected results. For instance, on one of my addresses the first result returned was for a golf course instead of a city by the same name. By scanning the display name field I could tell which were incorrect and modified them accordingly.
+
+Here is what I ended up with: 
+
+The data is now ready to import into CartoDB. If you have a lot of special characters, you might encounter problems uploading a CSV if you have un-escaped quotation marks or HTML data. You might try saving the CSV as Excel (XLSX) first and then uploading. Using the New Dataset tool in CartoDB, upload your data file. CartoDB will attempt to automatically georeference, just let it do its thing and we will run the georeferencer again once it is finished.
+
+Your table in CartoDB should look something like this:
+ 
+
+Notice the “null” attributes in ‘the_geom’ column is the result of a failed CartoDB georeference attempt. So lets try again. Select Edit > Georeference and select the appropriate latitude and longitude columns and click let the georeference run. You should see that ‘the_geom’ column now matches the data in latitude and longitude columns. You can also delete the ‘cartodb_georef_status’ column as there is no need for it. At this point, you can already use the Map View to see the locations of your WordPress posts. The problem is that none of the WordPress data except for the Post ID is present in the dataset. This is where we will use CartoPress.
+
+Step 7: Connect to CartoDB using CartoPress
+While you are in CartoDB, take note of the table name that contains the data. In the screenshot above it is called ‘geodata.’ Install CartoPress if you do not already have it installed on your site, and navigate to the CartoPress settings. Input your CartoDB API Key and Username. For the table name, you will want to use the table name that you just uploaded to CartoDB. Click the ‘Connect to CartoDB’ button. You should receive an alert asking you to confirm that you want to use an existing table. Click OK.  
+
+A green check mark will appear next to your table name when connecting is finished. During this process, CartoPress has added additional columns for syncing WordPress data. You can see these empty columns in your table.
+ 
+
+Go ahead and finish configuring the rest of the CartoPress settings and then we will run some Bulk Actions to get everything syncing. 
+
+Step 8: Running the Bulk Actions
+As previously stated, in order for CartoPress to sync to CartoDB, the latitude and longitude data needs to be ‘present.’ And by ‘present’ I usually mean inputted into the latitude and longitude fields in the Geolocator. If you go into any given post, you should see that the latitude and longitude are being pulled from the CartoDB dataset that you connected. Notice the CartoDB ID located next to the settings panel toggle. 
+ 
+
+
+If you click “Update” and check your CartoDB dataset, you can see that the data for the post has been synced. However, it would be annoying to have to go into each post and click the Update button. This is where the Bulk Actions come in handy.
+
+First, we need WordPress to “see” the CartoDB geodata for each post. On the Post List Table, toggle the Select All button to select all of the posts on that page of the list table, and then under the Bulk Actions drop select the Update Post with CartoDB option and click apply. This will save the CartoDB geodata to the postmeta for the post (the same thing happens when you edit a post individually). You will need to do this for each page of the list table. You don't need to worry about selecting posts that you purposely did not geocode and these will just be ignored.
+
+ 
+
+After finishing updating the posts with CartoDB geodata, we then need to sync everything back to CartoDB. This will sync all the default fields (Post Title, permalink, etc.) and any additional fields set in the Settings to CartoDB. 
+
+On the Posts list table screen, select all of the posts again, but this time select the Restore to CartoDB action and click Apply. This will run the sync function for each post.
+ 
+
+Do this for all of the screens of the list table, and you’re good to go!
