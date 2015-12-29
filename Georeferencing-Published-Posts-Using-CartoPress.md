@@ -47,11 +47,11 @@ Now that I have a column with the address information, I am going to go ahead an
 
 [[images/tutorial5.png]]
 
-If you have your address information in multiple columns (or even better, latitude and longitude in separate columns), you should rename the columns to the CartoPress standard column names. So for example if you have latitude and longitude columns, you should rename thems **'cp_geo_lat'** and **'cp_geo_long'** respectively. If you have a column that you would like to you use for the Display Name or separate columns for City, State, Country, Postal Code, Street, etc. you should rename those columns to their respective CartoPress names. See the Using and Existing CartoPress Here is a reference for the standard column names: https://github.com/MasterBaideme1021/cartopress/wiki/Using-an-Existing-CartoDB-Ta
+If you have your address information in multiple columns (or even better, latitude and longitude in separate columns), you should rename the columns to the CartoPress standard column names. So for example if you have latitude and longitude columns, you should rename thems **'cp_geo_lat'** and **'cp_geo_long'** respectively. If you have a column that you would like to you use for the Display Name or separate columns for City, State, Country, Postal Code, Street, etc. you should rename those columns to their respective CartoPress names. See the [CartoPress-ified Column Names section in Using an Existing CartoDB Table](Using-an-Existing-CartoDB-Table#col_names) as a reference for the standard column names.
  
-If you have latitude and longitude columns, you’re already ahead of the game and can skip ahead to Step 6. If you only have address information like me, you will have to take steps to georeference the address information to get the latitude and longitude.
+If you have latitude and longitude columns, you’re already ahead of the game and can skip ahead to [Step 6](#step6). If you only have address information like me, you will have to follow Step 5 to georeference the address information to get the latitude and longitude.
 
-
+---
 
 Step 5: Georeference the Addresses
 There multiple methods for georeferencing your address column(s). The easiest way is to upload your CSV to CartoDB and use the built-in georeference tool. You can select which columns contain your address information. The drawback of using CartoDB is that 1) CartoDB places limits on how much georeferencing you can do in a month, 2) CartoDB will place the lat/long data in “the_geom” column and “the_geom_webmercator” and additional work will need to be done to separate into separate lat/long fields and 3) If you want to also sync the other geo fields, you will have to manually input them if you don't already have them.
