@@ -62,12 +62,11 @@ There multiple methods for georeferencing your address column(s). The easiest wa
 Since CartoPress uses [Nominatim](http://nominatim.openstreetmap.org/) as its georeferencing engine in the Geolocator, I wrote a Python script that uses the same API to search each address and then parse the result into separate columns. I first used an online tool to covert my CSV data to JSON format to make it easier to handle in my script. The example script below parses the location information from my Location column into CSV friendly rows. Instead of outputting a new CSV I simply printed to the console and copied into a new text file, but you could modify this script to output a CSV if you wish.
 
     #import the required modules
-    import exceptions, logging
-    import urllib2, json, csv, requests
+    import exceptions
+    import json, requests
 
     #source json
     urlData = "ifd.json"
-    csvfile = 'data_processed.csv'
     #main harvest
     def parse_json(urlData):
         #open the json
@@ -75,11 +74,12 @@ Since CartoPress uses [Nominatim](http://nominatim.openstreetmap.org/) as its ge
             # Use the json module to load the string data into a dictionary
             json_data = json.load(data)
         
-            #defining the main level variables that will be pulled into CartoDB
+            #defining the main level variables
             for i in json_data:
                 id = i["cp_post_id"]
                 location = i["location"]
-            
+                 
+                #define the API URL
                 osm_query = "http://nominatim.openstreetmap.org/search?q="+location+"&addressdetails=1&format=json" 
                 # Open the URL and read the data
                 r = requests.get(osm_query, headers={'Accept-Language': 'en'})
@@ -193,41 +193,54 @@ Since CartoPress uses [Nominatim](http://nominatim.openstreetmap.org/) as its ge
 ---
 
 ####Step 6: Import your CSV to CartoDB
-Using the script above, I was able to create a new CSV file containing columns for cp_post_id, cp_geo_displayname, cp_geo_lat, cp_geo_long cp_geo_adminlevel0_country, cp_geo_adminlevel1_st_prov_region, cp_geo_adminlevel2_county, cp_geo_adminlevel3_city, and cp_geo_adminlevel4_vill_neigh. 
+Using the output from the script above, I was able to create a new CSV file containing columns for **'cp_post_id'**, **'cp_geo_displayname'**, **'cp_geo_lat'**, **'cp_geo_long'**, **'cp_geo_adminlevel0_country'**, **'cp_geo_adminlevel1_st_prov_region'**, **'cp_geo_adminlevel2_county'**, **'cp_geo_adminlevel3_city'**, and **'cp_geo_adminlevel4_vill_neigh'** by copying the contents of the console into a text file and formatting it into CSV format. 
 
-It always a good idea to give everything a last scan to make sure the script outputted everything correctly. I had created a fallback for the display name in case the address turned up no results with the text ‘MANUAL’ so I knew to manually georeference those afterward. Also, while most of the time the result that I wanted the very first one, occasionally that led to unexpected results. For instance, on one of my addresses the first result returned was for a golf course instead of a city by the same name. By scanning the display name field I could tell which were incorrect and modified them accordingly.
+It always a good idea to give everything a last scan to make sure the script outputted everything correctly. I had created a fallback for the Display Name in case the address turned up no results. The text ‘MANUAL’ appeared in the display name column with the original data from the Location column so I knew to manually georeference those afterward. Also, while most of the time the result that I wanted the very first one returned, occasionally that led to unexpected results. For instance, on one of my addresses the first result returned was for a golf course instead of a city by the same name. By scanning the display name field I could tell which were incorrect and modified them accordingly.
 
-Here is what I ended up with: 
+Here is what I ended up with:
 
-The data is now ready to import into CartoDB. If you have a lot of special characters, you might encounter problems uploading a CSV if you have un-escaped quotation marks or HTML data. You might try saving the CSV as Excel (XLSX) first and then uploading. Using the New Dataset tool in CartoDB, upload your data file. CartoDB will attempt to automatically georeference, just let it do its thing and we will run the georeferencer again once it is finished.
+[[images/tutorial6.png]]
+
+The data is now ready to import into CartoDB. If you have a lot of special characters, you might encounter problems uploading a CSV if you have un-escaped quotation marks or HTML data. You might try saving the CSV as Excel (XLSX) format first and then uploading. Using the _'New Dataset'_ tool in CartoDB, upload your data file. CartoDB will attempt to automatically georeference, just let it do its thing and we will run the georeferencer again once it is finished.
 
 Your table in CartoDB should look something like this:
+
+[[images/tutorial7.png]]
  
+Notice the _“null”_ attributes in **‘the_geom’** column is the result of a failed CartoDB georeference attempt. So lets try again. Select **Edit > Georeference** and select the appropriate latitude and longitude columns and let the georeference run. You should see that **‘the_geom’** column now matches the data in latitude and longitude columns. You can also delete the **‘cartodb_georef_status’** column as there is no need for it. At this point, you can already use the _Map View_ to see the locations of your WordPress posts. The problem is that none of the WordPress data except for the Post ID is present in the dataset. This is where we will use CartoPress.
 
-Notice the “null” attributes in ‘the_geom’ column is the result of a failed CartoDB georeference attempt. So lets try again. Select Edit > Georeference and select the appropriate latitude and longitude columns and click let the georeference run. You should see that ‘the_geom’ column now matches the data in latitude and longitude columns. You can also delete the ‘cartodb_georef_status’ column as there is no need for it. At this point, you can already use the Map View to see the locations of your WordPress posts. The problem is that none of the WordPress data except for the Post ID is present in the dataset. This is where we will use CartoPress.
+---
 
-Step 7: Connect to CartoDB using CartoPress
-While you are in CartoDB, take note of the table name that contains the data. In the screenshot above it is called ‘geodata.’ Install CartoPress if you do not already have it installed on your site, and navigate to the CartoPress settings. Input your CartoDB API Key and Username. For the table name, you will want to use the table name that you just uploaded to CartoDB. Click the ‘Connect to CartoDB’ button. You should receive an alert asking you to confirm that you want to use an existing table. Click OK.  
+####Step 7: Connect to CartoDB using CartoPress
+While you are in CartoDB, take note of the table name that contains the data. In the screenshot above it is called **‘geodata’**. Install CartoPress if you do not already have it installed on your site, and navigate to the CartoPress Settings page. Input your CartoDB API Key and Username. For the Table Name, you will want to use the table name that you just uploaded to CartoDB. Click the **‘Connect to CartoDB’** button. You should receive an alert asking you to confirm that you want to use an existing table. Click **'OK'**.
+
+[[images/tutorial8.png]]
 
 A green check mark will appear next to your table name when connecting is finished. During this process, CartoPress has added additional columns for syncing WordPress data. You can see these empty columns in your table.
  
+[[images/tutorial9.png]]
 
-Go ahead and finish configuring the rest of the CartoPress settings and then we will run some Bulk Actions to get everything syncing. 
+Go ahead and finish configuring the rest of the CartoPress settings and then we will run some Bulk Actions to get everything syncing.
 
-Step 8: Running the Bulk Actions
-As previously stated, in order for CartoPress to sync to CartoDB, the latitude and longitude data needs to be ‘present.’ And by ‘present’ I usually mean inputted into the latitude and longitude fields in the Geolocator. If you go into any given post, you should see that the latitude and longitude are being pulled from the CartoDB dataset that you connected. Notice the CartoDB ID located next to the settings panel toggle. 
+[[images/tutorial10.png]]
+
+---
+
+####Step 8: Running the Bulk Actions
+As previously stated, in order for CartoPress to sync to CartoDB, the latitude and longitude data needs to be ‘present.’ And by _‘present’_ I usually mean inputted into the latitude and longitude fields in the Geolocator. If you go into any post, you should see that the latitude and longitude are being pulled from the CartoDB dataset that you connected to. Notice the _CartoDB ID_ located next to the settings panel toggle. 
  
+[[images/tutorial11.png]]
 
+If you click **'Update'** and check your CartoDB dataset, you can see that the data for the post has been synced. However, it would be annoying to have to go into each post and click the Update button. This is where the Bulk Actions come in handy.
 
-If you click “Update” and check your CartoDB dataset, you can see that the data for the post has been synced. However, it would be annoying to have to go into each post and click the Update button. This is where the Bulk Actions come in handy.
+First, we need WordPress to “see” the CartoDB geodata for each post. On the Post List Table, toggle the Select All button to select all of the posts on that page of the list table, and then under the Bulk Actions drop select the **'Update Post with CartoDB'** option and click **'Apply'**. This will save the CartoDB geodata to the _wp_postmeta_ table record for the post (the same thing happens when you edit a post individually). You will need to do this for each page of the list table. You don't need to worry about selecting posts that you purposely did not geocode and these will just be ignored.
 
-First, we need WordPress to “see” the CartoDB geodata for each post. On the Post List Table, toggle the Select All button to select all of the posts on that page of the list table, and then under the Bulk Actions drop select the Update Post with CartoDB option and click apply. This will save the CartoDB geodata to the postmeta for the post (the same thing happens when you edit a post individually). You will need to do this for each page of the list table. You don't need to worry about selecting posts that you purposely did not geocode and these will just be ignored.
+[[images/tutorial12.png]] 
 
- 
+After finishing updating the posts with CartoDB geodata, we then need to sync everything back to CartoDB. This will sync all the default fields (Post Title, Permalink, etc.) and any additional fields set in the Settings to CartoDB. 
 
-After finishing updating the posts with CartoDB geodata, we then need to sync everything back to CartoDB. This will sync all the default fields (Post Title, permalink, etc.) and any additional fields set in the Settings to CartoDB. 
+On the Posts List Table screen, select all of the posts again, but this time select the **'Restore to CartoDB'** action and click **'Apply'**. This will run the sync function for each post.
 
-On the Posts list table screen, select all of the posts again, but this time select the Restore to CartoDB action and click Apply. This will run the sync function for each post.
- 
+[[images/tutorial13.png]] 
 
-Do this for all of the screens of the list table, and you’re good to go!
+Do this for all of the screens of the list table, and you’re done! All you of your published posts should be synced to CartoDB and any new posts or edits that you make to existing posts will automatically be updated in CartoDB.
