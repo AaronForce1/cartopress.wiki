@@ -47,152 +47,152 @@ Now that I have a column with the address information, I am going to go ahead an
 
 [[images/tutorial5.png]]
 
-If you have your address information in multiple columns (or even better, latitude and longitude in separate columns), you should rename the columns to the CartoPress standard column names. So for example if you have latitude and longitude columns, you should rename thems **'cp_geo_lat'** and **'cp_geo_long'** respectively. If you have a column that you would like to you use for the Display Name or separate columns for City, State, Country, Postal Code, Street, etc. you should rename those columns to their respective CartoPress names. See the [CartoPress-ified Column Names section in Using an Existing CartoDB Table](Using-an-Existing-CartoDB-Table#col_names) as a reference for the standard column names.
+If you have your address information in multiple columns (or even better, latitude and longitude in separate columns), you should rename the columns to the CartoPress standard column names. So, for example, if you have latitude and longitude columns, you should rename thems **'cp_geo_lat'** and **'cp_geo_long'** respectively. If you have a column that you would like to you use for the Display Name or separate columns for City, State, Country, Postal Code, Street, etc. you should rename those columns to their respective CartoPress names. See the [CartoPress-ified Column Names section in Using an Existing CartoDB Table](Using-an-Existing-CartoDB-Table#col_names) as a reference for the standard column names.
  
 If you have latitude and longitude columns, you’re already ahead of the game and can skip ahead to [Step 6](#step6). If you only have address information like me, you will have to follow Step 5 to georeference the address information to get the latitude and longitude.
 
 ---
 
-Step 5: Georeference the Addresses
-There multiple methods for georeferencing your address column(s). The easiest way is to upload your CSV to CartoDB and use the built-in georeference tool. You can select which columns contain your address information. The drawback of using CartoDB is that 1) CartoDB places limits on how much georeferencing you can do in a month, 2) CartoDB will place the lat/long data in “the_geom” column and “the_geom_webmercator” and additional work will need to be done to separate into separate lat/long fields and 3) If you want to also sync the other geo fields, you will have to manually input them if you don't already have them.
+Step 5: Georeference the addresses
+There multiple methods for georeferencing your address column(s). The easiest way is to upload your CSV to CartoDB. Using the built-in georeference tool, you can select which columns contain your address information. There are a few drawbacks from using the CartoDB georeferencer: 
+1) CartoDB places limits on how much georeferencing you can do in a month for free accounts  
+2) CartoDB will place the lat/long data in “the_geom” column and additional work will need to be done to separate into separate lat/long fields  
+3) If you want to also sync the other geo fields, you will have to manually input them if you don't already have them
 
-Since CartoPress uses Nominatim as the georeferencing ensign in the Geolocator, I am going to write a script that uses the same API to search each address and then parse the result into separate columns. I first used an online tool to covert my CSV to JSON data. Here is an example Python script which parses the location information from my Location column into rows. I just printed to the console instead of making a new CSV, but you could modify this script to output a CSV if you wish.
+Since CartoPress uses [Nominatim](http://nominatim.openstreetmap.org/) as its georeferencing engine in the Geolocator, I wrote a Python script that uses the same API to search each address and then parse the result into separate columns. I first used an online tool to covert my CSV data to JSON format to make it easier to handle in my script. The example script below parses the location information from my Location column into CSV friendly rows. Instead of outputting a new CSV I simply printed to the console and copied into a new text file, but you could modify this script to output a CSV if you wish.
 
-CODE
-#import the required modules
-import exceptions, logging
-import urllib2, json, csv, requests
+    #import the required modules
+    import exceptions, logging
+    import urllib2, json, csv, requests
 
-
-#source json
-urlData = "ifd.json"
-csvfile = 'data_processed.csv'
-#main harvest
-def parse_json(urlData):
-    #open the json
-    with open(urlData) as data:
-        # Use the json module to load the string data into a dictionary
-        json_data = json.load(data)
+    #source json
+    urlData = "ifd.json"
+    csvfile = 'data_processed.csv'
+    #main harvest
+    def parse_json(urlData):
+        #open the json
+        with open(urlData) as data:
+            # Use the json module to load the string data into a dictionary
+            json_data = json.load(data)
         
-        #defining the main level variables that will be pulled into CartoDB
-        for i in json_data:
-            id = i["cp_post_id"]
-            location = i["location"]
+            #defining the main level variables that will be pulled into CartoDB
+            for i in json_data:
+                id = i["cp_post_id"]
+                location = i["location"]
             
-            osm_query = "http://nominatim.openstreetmap.org/search?q="+location+"&addressdetails=1&format=json" 
-            # Open the URL and read the data
-            r = requests.get(osm_query, headers={'Accept-Language': 'en'})
-            geo = r.json()
+                osm_query = "http://nominatim.openstreetmap.org/search?q="+location+"&addressdetails=1&format=json" 
+                # Open the URL and read the data
+                r = requests.get(osm_query, headers={'Accept-Language': 'en'})
+                geo = r.json()
             
-            try:
-                cp_geo_displayname = geo[0]['display_name']
-                cp_geo_lat = geo[0]['lat']
-                cp_geo_long = geo[0]['lon']
+                try:
+                    cp_geo_displayname = geo[0]['display_name']
+                    cp_geo_lat = geo[0]['lat']
+                    cp_geo_long = geo[0]['lon']
                 
-                cp_geo_adminlevel0_country = geo[0]['address']['country']
+                    cp_geo_adminlevel0_country = geo[0]['address']['country']
                 
-                if 'state' in geo[0]['address']:
-                   cp_geo_adminlevel1_st_prov_region = geo[0]['address']['state']
-                elif 'province' in geo[0]['address']:
-                   cp_geo_adminlevel1_st_prov_region = geo[0]['address']['province']
-                elif 'region' in geo[0]['address']:
-                   cp_geo_adminlevel1_st_prov_region = geo[0]['address']['region']
-                else:
-                    if 'state' in geo[1]['address']:
-                       cp_geo_displayname = geo[1]['display_name']
-                       cp_geo_lat = geo[1]['lat']
-                       cp_geo_long = geo[1]['lon']
-                       cp_geo_adminlevel0_country = geo[1]['address']['country']
-                       cp_geo_adminlevel1_st_prov_region = geo[1]['address']['state']
-                    elif 'province' in geo[1]['address']:
-                       cp_geo_displayname = geo[1]['display_name']
-                       cp_geo_lat = geo[1]['lat']
-                       cp_geo_long = geo[1]['lon']
-                       cp_geo_adminlevel0_country = geo[1]['address']['country']
-                       cp_geo_adminlevel1_st_prov_region = geo[1]['address']['province']
-                    elif 'region' in geo[1]['address']:
-                       cp_geo_displayname = geo[1]['display_name']
-                       cp_geo_lat = geo[1]['lat']
-                       cp_geo_long = geo[1]['lon']
-                       cp_geo_adminlevel0_country = geo[1]['address']['country']
-                       cp_geo_adminlevel1_st_prov_region = geo[1]['address']['region']
-                    else:    
-                        cp_geo_adminlevel1_st_prov_region = 'NULL'
+                    if 'state' in geo[0]['address']:
+                       cp_geo_adminlevel1_st_prov_region = geo[0]['address']['state']
+                    elif 'province' in geo[0]['address']:
+                       cp_geo_adminlevel1_st_prov_region = geo[0]['address']['province']
+                    elif 'region' in geo[0]['address']:
+                       cp_geo_adminlevel1_st_prov_region = geo[0]['address']['region']
+                    else:
+                        if 'state' in geo[1]['address']:
+                           cp_geo_displayname = geo[1]['display_name']
+                           cp_geo_lat = geo[1]['lat']
+                           cp_geo_long = geo[1]['lon']
+                           cp_geo_adminlevel0_country = geo[1]['address']['country']
+                           cp_geo_adminlevel1_st_prov_region = geo[1]['address']['state']
+                        elif 'province' in geo[1]['address']:
+                           cp_geo_displayname = geo[1]['display_name']
+                           cp_geo_lat = geo[1]['lat']
+                           cp_geo_long = geo[1]['lon']
+                           cp_geo_adminlevel0_country = geo[1]['address']['country']
+                           cp_geo_adminlevel1_st_prov_region = geo[1]['address']['province']
+                        elif 'region' in geo[1]['address']:
+                           cp_geo_displayname = geo[1]['display_name']
+                           cp_geo_lat = geo[1]['lat']
+                           cp_geo_long = geo[1]['lon']
+                           cp_geo_adminlevel0_country = geo[1]['address']['country']
+                           cp_geo_adminlevel1_st_prov_region = geo[1]['address']['region']
+                        else:    
+                            cp_geo_adminlevel1_st_prov_region = 'NULL'
                 
-                if (cp_geo_displayname == geo[0]['display_name']):
-                    if 'county' in geo[0]['address']:
-                       cp_geo_adminlevel2_county = geo[0]['address']['county']
-                    else:
-                        cp_geo_adminlevel2_county = "NULL"
-                elif (cp_geo_displayname == geo[1]['display_name']):
-                    if 'county' in geo[1]['address']:
-                       cp_geo_adminlevel2_county = geo[1]['address']['county']
-                    else:
-                        cp_geo_adminlevel2_county = "NULL"
+                    if (cp_geo_displayname == geo[0]['display_name']):
+                        if 'county' in geo[0]['address']:
+                           cp_geo_adminlevel2_county = geo[0]['address']['county']
+                        else:
+                            cp_geo_adminlevel2_county = "NULL"
+                    elif (cp_geo_displayname == geo[1]['display_name']):
+                        if 'county' in geo[1]['address']:
+                           cp_geo_adminlevel2_county = geo[1]['address']['county']
+                        else:
+                            cp_geo_adminlevel2_county = "NULL"
                 
-                if (cp_geo_displayname == geo[0]['display_name']):
-                    if 'city' in geo[0]['address']:
-                        cp_geo_adminlevel3_city = geo[0]['address']['city']
-                    elif 'town' in geo[0]['address']:
-                        cp_geo_adminlevel3_city = geo[0]['address']['town']
-                    elif 'locality' in geo[0]['address']:
-                        cp_geo_adminlevel3_city = geo[0]['address']['locality']
-                    else:
-                        cp_geo_adminlevel3_city = "NULL"
-                elif (cp_geo_displayname == geo[1]['display_name']):
-                    if 'city' in geo[0]['address']:
-                        cp_geo_adminlevel3_city = geo[1]['address']['city']
-                    elif 'town' in geo[0]['address']:
-                        cp_geo_adminlevel3_city = geo[1]['address']['town']
-                    elif 'locality' in geo[0]['address']:
-                        cp_geo_adminlevel3_city = geo[1]['address']['locality']
-                    else:
-                        cp_geo_adminlevel3_city = "NULL"
+                    if (cp_geo_displayname == geo[0]['display_name']):
+                        if 'city' in geo[0]['address']:
+                            cp_geo_adminlevel3_city = geo[0]['address']['city']
+                        elif 'town' in geo[0]['address']:
+                            cp_geo_adminlevel3_city = geo[0]['address']['town']
+                        elif 'locality' in geo[0]['address']:
+                            cp_geo_adminlevel3_city = geo[0]['address']['locality']
+                        else:
+                            cp_geo_adminlevel3_city = "NULL"
+                    elif (cp_geo_displayname == geo[1]['display_name']):
+                        if 'city' in geo[0]['address']:
+                            cp_geo_adminlevel3_city = geo[1]['address']['city']
+                        elif 'town' in geo[0]['address']:
+                            cp_geo_adminlevel3_city = geo[1]['address']['town']
+                        elif 'locality' in geo[0]['address']:
+                            cp_geo_adminlevel3_city = geo[1]['address']['locality']
+                        else:
+                            cp_geo_adminlevel3_city = "NULL"
                 
-                if (cp_geo_displayname == geo[0]['display_name']):
-                    if 'village' in geo[0]['address']:        
-                        cp_geo_adminlevel4_vill_neigh = geo[0]['address']['village']
-                    elif 'suburb' in geo[0]['address']:        
-                        cp_geo_adminlevel4_vill_neigh = geo[0]['address']['suburb']
-                    elif 'hamlet' in geo[0]['address']:        
-                        cp_geo_adminlevel4_vill_neigh = geo[0]['address']['hamlet']
-                    elif 'neighbourhood' in geo[0]['address']:        
-                        cp_geo_adminlevel4_vill_neigh = geo[0]['address']['neighbourhood']
-                    else:
-                        cp_geo_adminlevel4_vill_neigh = "NULL" 
-                elif (cp_geo_displayname == geo[1]['display_name']):
-                    if 'village' in geo[0]['address']:        
-                        cp_geo_adminlevel4_vill_neigh = geo[1]['address']['village']
-                    elif 'suburb' in geo[0]['address']:        
-                        cp_geo_adminlevel4_vill_neigh = geo[1]['address']['suburb']
-                    elif 'hamlet' in geo[0]['address']:        
-                        cp_geo_adminlevel4_vill_neigh = geo[1]['address']['hamlet']
-                    elif 'neighbourhood' in geo[0]['address']:        
-                        cp_geo_adminlevel4_vill_neigh = geo[1]['address']['neighbourhood']
-                    else:
-                        cp_geo_adminlevel4_vill_neigh = "NULL" 
+                    if (cp_geo_displayname == geo[0]['display_name']):
+                        if 'village' in geo[0]['address']:        
+                            cp_geo_adminlevel4_vill_neigh = geo[0]['address']['village']
+                        elif 'suburb' in geo[0]['address']:        
+                            cp_geo_adminlevel4_vill_neigh = geo[0]['address']['suburb']
+                        elif 'hamlet' in geo[0]['address']:        
+                            cp_geo_adminlevel4_vill_neigh = geo[0]['address']['hamlet']
+                        elif 'neighbourhood' in geo[0]['address']:        
+                            cp_geo_adminlevel4_vill_neigh = geo[0]['address']['neighbourhood']
+                        else:
+                            cp_geo_adminlevel4_vill_neigh = "NULL" 
+                    elif (cp_geo_displayname == geo[1]['display_name']):
+                        if 'village' in geo[0]['address']:        
+                            cp_geo_adminlevel4_vill_neigh = geo[1]['address']['village']
+                        elif 'suburb' in geo[0]['address']:        
+                            cp_geo_adminlevel4_vill_neigh = geo[1]['address']['suburb']
+                        elif 'hamlet' in geo[0]['address']:        
+                            cp_geo_adminlevel4_vill_neigh = geo[1]['address']['hamlet']
+                        elif 'neighbourhood' in geo[0]['address']:        
+                            cp_geo_adminlevel4_vill_neigh = geo[1]['address']['neighbourhood']
+                        else:
+                            cp_geo_adminlevel4_vill_neigh = "NULL" 
                         
-            except:
-                cp_geo_displayname = "MANUAL: " + str(location)
-                cp_geo_lat = "NULL"
-                cp_geo_long = "NULL"
-                cp_geo_adminlevel0_country = "NULL"
-                cp_geo_adminlevel1_st_prov_region = "NULL"
-                cp_geo_adminlevel2_county = "NULL"
-                cp_geo_adminlevel3_city = "NULL"
-                cp_geo_adminlevel4_vill_neigh = "NULL"
+                except:
+                    cp_geo_displayname = "MANUAL: " + str(location)
+                    cp_geo_lat = "NULL"
+                    cp_geo_long = "NULL"
+                    cp_geo_adminlevel0_country = "NULL"
+                    cp_geo_adminlevel1_st_prov_region = "NULL"
+                    cp_geo_adminlevel2_county = "NULL"
+                    cp_geo_adminlevel3_city = "NULL"
+                    cp_geo_adminlevel4_vill_neigh = "NULL"
             
-            row = [str(id), str(cp_geo_displayname), str(cp_geo_lat), str(cp_geo_long), str(cp_geo_adminlevel0_country), str(cp_geo_adminlevel1_st_prov_region), str(cp_geo_adminlevel2_county), str(cp_geo_adminlevel3_city), str(cp_geo_adminlevel4_vill_neigh)]
-            print row
+                row = [str(id), str(cp_geo_displayname), str(cp_geo_lat), str(cp_geo_long), str(cp_geo_adminlevel0_country), str(cp_geo_adminlevel1_st_prov_region), str(cp_geo_adminlevel2_county), str(cp_geo_adminlevel3_city), str(cp_geo_adminlevel4_vill_neigh)]
+                print row
+                  
+    #the main function
+    if __name__ == "__main__":
+        parse_json(urlData)
 
-                   
-#the main function
-if __name__ == "__main__":
-    parse_json(urlData)
+---
 
-
-
-Step 6: Import your CSV to CartoDB
+####Step 6: Import your CSV to CartoDB
 Using the script above, I was able to create a new CSV file containing columns for cp_post_id, cp_geo_displayname, cp_geo_lat, cp_geo_long cp_geo_adminlevel0_country, cp_geo_adminlevel1_st_prov_region, cp_geo_adminlevel2_county, cp_geo_adminlevel3_city, and cp_geo_adminlevel4_vill_neigh. 
 
 It always a good idea to give everything a last scan to make sure the script outputted everything correctly. I had created a fallback for the display name in case the address turned up no results with the text ‘MANUAL’ so I knew to manually georeference those afterward. Also, while most of the time the result that I wanted the very first one, occasionally that led to unexpected results. For instance, on one of my addresses the first result returned was for a golf course instead of a city by the same name. By scanning the display name field I could tell which were incorrect and modified them accordingly.
