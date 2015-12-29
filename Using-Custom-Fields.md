@@ -11,7 +11,7 @@ Once you have at least one custom field in use, it will appear in the drop-down 
 
 [[images/customfields-withfields.png|alt=Custom Fields with fields]]
 
-Select the custom field that you would like to sync and click the **'Add Custom Field'** button. A column will automatically be added to your CartoDB dataset. Custom Field column name will always follow the following format: _'cp_post_customfield_[[custom_field_name]]'_. A table will appear below the custom field drop-down menu that will show which custom fields have been added to CartoDB and syncing.
+Select the custom field that you would like to sync and click the **'Add Custom Field'** button. A column will automatically be added to your CartoDB dataset. Custom Field column name will always follow the following format: _'cp_post_customfield_{{custom_field_name}}'_. A table will appear below the custom field drop-down menu that will show which custom fields have been added to CartoDB and syncing.
 
 [[images/customfields-applied.png|alt=Custom Fields with fields]]
 
