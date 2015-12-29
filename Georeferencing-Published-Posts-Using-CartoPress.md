@@ -231,7 +231,7 @@ Go ahead and finish configuring the rest of the CartoPress settings and then we 
 
 ---
 
-#### <a name="step6"></a>Step 8: Running the Bulk Actions
+#### <a name="step8"></a>Step 8: Running the Bulk Actions
 As previously stated, in order for CartoPress to sync to CartoDB, the latitude and longitude data needs to be ‘present.’ And by _‘present’_ I usually mean inputted into the latitude and longitude fields in the Geolocator. If you go into any post, you should see that the latitude and longitude are being pulled from the CartoDB dataset that you connected to. Notice the _CartoDB ID_ located next to the settings panel toggle. 
  
 [[images/tutorial11.png]]
