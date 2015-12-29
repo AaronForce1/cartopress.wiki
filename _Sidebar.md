@@ -7,6 +7,9 @@ Getting Started
 * [Using the CartoPress Geolocator](Using-the-CartoPress-Geolocator)
 * [Using the Custom Bulk Actions](Using-the-Custom-Bulk-Actions)
 
+Guides
+* [Georeferencing Published Posts Using CartoPress](Georeferencing-Published-Posts-Using-CartoPress)
+
 For Developers
 * [Using an Existing CartoDB Table](Using-an-Existing-CartoDB-Table)
 * [PHP API Generated Documentation](http://hallisey.github.io/cartopress/documentation/)
